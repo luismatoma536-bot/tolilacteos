@@ -1,0 +1,241 @@
+PROM FINAL UNIFICADO (CUMPLE PROM 1 + ESTRUCTURA PROM 2)
+
+Crea un sitio web elegante, moderno y funcional para una empresa distribuidora de alimentos especializada en quesos, mantequilla, piñas y carga seca de primera necesidad, con sede principal en Bogotá, Colombia, orientada tanto a consumidor final como a negocios (tiendas, restaurantes y distribuidores).
+
+El sitio debe transmitir confianza, calidad certificada y facilidad comercial, resaltando la posibilidad de comprar por kilos, arrobas y bultos, con plazo de pago de hasta 3 días después de la entrega.
+
+DISEÑO Y ESTÉTICA
+
+Paleta de colores:
+
+Negro mate (#1C1C1C)
+
+Dorado suave (#D4AF37)
+
+Blanco crema (#FFFEF7)
+
+Verde olivo (#708238)
+
+Tipografía:
+
+Serif elegante para títulos (estilo Playfair Display)
+
+Sans-serif limpia y legible para textos
+
+Estilo visual:
+
+Profesional, corporativo y confiable
+
+Fotografías reales o placeholders de alimentos (quesos, bodega, productos a granel)
+
+Animaciones suaves al hacer scroll (fade-in, slide-up)
+
+Espaciado amplio entre secciones para mejor lectura
+
+HERO SECTION
+
+Imagen fullscreen de productos destacados (quesos, piñas, bodega de distribución)
+
+Overlay oscuro sutil (40 % de opacidad)
+
+Título principal:
+“Distribución de Alimentos con Calidad y Confianza”
+
+Subtítulo:
+“Quesos, mantequilla, piñas y carga seca al por mayor y al detal”
+
+Botones CTA:
+
+“Hacer pedido” (dorado)
+
+“Cotizar por WhatsApp” (outline blanco)
+
+Indicador animado de scroll
+
+SOBRE NOSOTROS
+
+Layout en dos columnas (texto + imagen)
+
+Historia de la empresa (inventada, realista):
+
+Fundación
+
+Crecimiento en Bogotá
+
+Enfoque en distribución responsable
+
+Misión, visión y valores
+
+Diferenciadores:
+
+Calidad certificada
+
+Cumplimiento en entregas
+
+Flexibilidad de pago
+
+Estadísticas destacadas con iconos:
+
+Años de experiencia
+
+Clientes atendidos
+
+Toneladas distribuidas
+
+Aliados comerciales
+
+CATÁLOGO DE PRODUCTOS
+
+Categorías con tabs o filtros:
+
+Quesos
+
+Mantequilla
+
+Piñas
+
+Carga seca
+
+Cada producto debe mostrar:
+
+Nombre
+
+Descripción breve
+
+Presentación (kilo, arroba, bulto)
+
+Precio referencial
+
+Disponibilidad
+
+Botón “Agregar al pedido”
+
+Sección de Productos más vendidos
+
+Opción “Descargar catálogo en PDF”
+
+SISTEMA DE PEDIDOS
+
+Flujo simple:
+
+Selección de productos
+
+Cantidades
+
+Datos del cliente
+
+Métodos de pedido:
+
+Pedido web
+
+Botón flotante de WhatsApp
+
+Información clara de pago:
+
+Nequi
+
+Bancolombia
+
+Plazo máximo: 3 días después de la entrega
+
+Mensaje de confirmación del pedido
+
+GALERÍA
+
+Grid tipo masonry:
+
+Productos
+
+Bodega
+
+Proceso de distribución
+
+Entregas
+
+Lightbox al hacer clic
+
+Hover con zoom sutil + icono
+
+TESTIMONIOS
+
+Carrusel automático de clientes
+
+Cada testimonio incluye:
+
+Opinión
+
+Nombre
+
+Tipo de cliente (tienda, negocio, hogar)
+
+Calificación en estrellas
+
+Botón “Solicitar cotización”
+
+UBICACIÓN Y CONTACTO
+
+Google Maps embebido (Bogotá)
+
+Información clara:
+
+Dirección de la bodega
+
+Teléfono clickeable
+
+Email corporativo
+
+Horarios de atención
+
+Botones rápidos:
+
+WhatsApp
+
+Llamar
+
+Enviar correo
+
+FOOTER
+
+Fondo oscuro (#1C1C1C)
+
+Tres columnas:
+
+Logo + descripción de la empresa
+
+Links rápidos
+
+Suscripción a novedades
+
+Redes sociales con iconos dorados
+
+Copyright
+
+Métodos de pago aceptados
+
+CARACTERÍSTICAS TÉCNICAS
+
+100 % responsive (mobile-first)
+
+Navbar fijo con efecto al hacer scroll
+
+Lazy loading en imágenes
+
+Animaciones suaves
+
+Validación básica de formularios
+
+Botones y links con hover
+
+Optimización de carga
+
+MOBILE
+
+Menú hamburguesa animado
+
+CTA grandes y visibles
+
+Botón flotante de WhatsApp
+
+Formulario en ancho completo
+
+Click to call habilitado
