@@ -15,13 +15,13 @@ export function Footer() {
               Llevamos los mejores productos del campo a tu negocio. Calidad, cumplimiento y confianza en cada entrega.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-primary hover:text-white transition-colors">
+              <a href="#" className="text-[#1877F2] hover:text-white transition-colors">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-primary hover:text-white transition-colors">
+              <a href="#" className="text-[#E4405F] hover:text-white transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="text-primary hover:text-white transition-colors">
+              <a href="#" className="text-[#1DA1F2] hover:text-white transition-colors">
                 <Twitter size={20} />
               </a>
             </div>
