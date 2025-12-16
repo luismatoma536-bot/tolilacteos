@@ -4,7 +4,6 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Products } from "@/components/sections/Products";
 import { OrderForm } from "@/components/sections/OrderForm";
-import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Location } from "@/components/sections/Location";
 import { MessageCircle } from "lucide-react";
@@ -18,7 +17,6 @@ export default function Home() {
         <Hero />
         <About />
         <Products />
-        <Gallery />
         <OrderForm />
         <Testimonials />
         <Location />

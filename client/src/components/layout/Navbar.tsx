@@ -20,7 +20,6 @@ export function Navbar() {
     { name: "Inicio", href: "#hero" },
     { name: "Nosotros", href: "#about" },
     { name: "Productos", href: "#products" },
-    { name: "Galería", href: "#gallery" },
     { name: "Contacto", href: "#contact" },
   ];
 
