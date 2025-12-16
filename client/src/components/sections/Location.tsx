@@ -60,10 +60,17 @@ export function Location() {
             </div>
 
             <div className="mt-8 flex gap-4">
-              <Button className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <Button 
+                className="bg-[#25D366] hover:bg-[#128C7E] text-white"
+                onClick={() => window.open("https://wa.me/573000000000", "_blank")}
+              >
                 WhatsApp Directo
               </Button>
-              <Button variant="outline" className="border-foreground/20">
+              <Button 
+                variant="outline" 
+                className="border-foreground/20"
+                onClick={() => window.location.href = "tel:+573009876543"}
+              >
                 Llamar Ahora
               </Button>
             </div>
