@@ -67,7 +67,7 @@ export function Testimonials() {
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`h-4 w-4 ${i < t.rating ? 'text-primary fill-primary' : 'text-gray-300'}`}
+                          className={`h-4 w-4 ${i < t.rating ? 'text-yellow-500 fill-yellow-500' : 'text-gray-300'}`}
                         />
                       ))}
                     </div>
