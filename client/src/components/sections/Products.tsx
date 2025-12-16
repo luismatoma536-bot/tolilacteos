@@ -111,12 +111,14 @@ export function Products() {
 
         <Tabs defaultValue="quesos" value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex justify-center mb-8 overflow-x-auto pb-2">
-            <TabsList className="bg-white border shadow-sm p-1 h-auto">
+            <TabsList className="bg-transparent p-0 h-auto flex flex-wrap gap-4 justify-center">
               {categories.map((cat) => (
                 <TabsTrigger
                   key={cat.id}
                   value={cat.id}
-                  className="px-6 py-3 text-base font-medium data-[state=active]:bg-primary data-[state=active]:text-black transition-all"
+                  className="px-6 py-3 text-base font-medium rounded-full border border-primary/20 bg-white shadow-sm 
+                             data-[state=active]:bg-primary data-[state=active]:text-black data-[state=active]:scale-105 data-[state=active]:shadow-md
+                             hover:bg-primary/10 hover:border-primary transition-all duration-300 cursor-pointer"
                 >
                   {cat.label}
                 </TabsTrigger>
