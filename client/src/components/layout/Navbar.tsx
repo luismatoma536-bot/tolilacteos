@@ -17,18 +17,30 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Inicio", href: "#hero" },
-    { name: "Nosotros", href: "#about" },
-    { name: "Productos", href: "#products" },
-    { name: "Contacto", href: "#contact" },
+    { name: "Inicio", href: "/" },
+    { name: "Nosotros", href: "/#about" },
+    { name: "Productos", href: "/#products" },
+    { name: "Pagos", href: "/pagos" },
+    { name: "Contacto", href: "/#contact" },
   ];
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
+    // Check if we are on the home page
+    const isHome = window.location.pathname === "/";
+    
+    if (href.startsWith("/#") && isHome) {
+        e.preventDefault();
+        const element = document.querySelector(href.substring(1));
+        if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+            setIsMobileMenuOpen(false);
+        }
+    } else if (href.startsWith("/#") && !isHome) {
+        // Allow default behavior (navigation to home + hash)
+        setIsMobileMenuOpen(false);
+    } else {
+        // Standard link navigation (e.g. /pagos)
+         setIsMobileMenuOpen(false);
     }
   };
 
@@ -57,14 +69,14 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="absolute top-full left-0 right-0 bg-black/95 backdrop-blur-xl p-6 flex flex-col space-y-4 border-t border-white/10">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
-              onClick={(e) => scrollToSection(e, link.href)}
-              className="text-white hover:text-primary text-lg font-medium"
+              onClick={(e: any) => scrollToSection(e, link.href)}
+              className="text-white hover:text-primary text-lg font-medium cursor-pointer"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
           <Button className="w-full bg-primary text-black">Hacer Pedido</Button>
         </div>

@@ -56,11 +56,9 @@ export function Footer() {
               </button>
             </div>
             
-            <h5 className="text-sm font-bold mb-3 text-gray-500 uppercase">Métodos de Pago</h5>
-            <div className="flex gap-3 text-xs text-gray-400">
-              <span className="border border-white/20 px-2 py-1 rounded">Bancolombia</span>
-              <span className="border border-white/20 px-2 py-1 rounded">Nequi</span>
-              <span className="border border-white/20 px-2 py-1 rounded">Efectivo</span>
+            <h5 className="text-sm font-bold mb-3 text-gray-500 uppercase">Síguenos</h5>
+            <div className="text-xs text-gray-400">
+              En nuestras redes sociales para más novedades.
             </div>
           </div>
         </div>
