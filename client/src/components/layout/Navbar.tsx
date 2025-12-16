@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Menu, X, Phone, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,6 +16,15 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+  }, [isMobileMenuOpen]);
+
   const navLinks = [
     { name: "Inicio", href: "/" },
     { name: "Nosotros", href: "/#about" },
@@ -25,7 +34,6 @@ export function Navbar() {
   ];
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    // Check if we are on the home page
     const isHome = window.location.pathname === "/";
     
     if (href.startsWith("/#") && isHome) {
@@ -36,51 +44,160 @@ export function Navbar() {
             setIsMobileMenuOpen(false);
         }
     } else if (href.startsWith("/#") && !isHome) {
-        // Allow default behavior (navigation to home + hash)
         setIsMobileMenuOpen(false);
     } else {
-        // Standard link navigation (e.g. /pagos)
          setIsMobileMenuOpen(false);
     }
+  };
+
+  const menuVars = {
+    initial: {
+      scaleY: 0,
+    },
+    animate: {
+      scaleY: 1,
+      transition: {
+        duration: 0.5,
+        ease: "circOut",
+      },
+    },
+    exit: {
+      scaleY: 0,
+      transition: {
+        delay: 0.5,
+        duration: 0.5,
+        ease: "circIn",
+      },
+    },
+  };
+
+  const containerVars = {
+    initial: {
+      transition: {
+        staggerChildren: 0.09,
+        staggerDirection: -1,
+      },
+    },
+    open: {
+      transition: {
+        delayChildren: 0.3,
+        staggerChildren: 0.09,
+        staggerDirection: 1,
+      },
+    },
+  };
+
+  const mobileLinkVars = {
+    initial: {
+      y: "30vh",
+      transition: {
+        duration: 0.5,
+        ease: "circOut",
+      },
+    },
+    open: {
+      y: 0,
+      transition: {
+        ease: "circOut",
+        duration: 0.7,
+      },
+    },
   };
 
   return (
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "bg-black/90 backdrop-blur-md py-4 shadow-lg" : "bg-transparent py-6"
+        isScrolled || isMobileMenuOpen ? "bg-black/90 backdrop-blur-md py-4 shadow-lg" : "bg-transparent py-6"
       )}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <a href="#" className="text-2xl font-serif font-bold text-primary tracking-wider">
+        <a href="#" className="text-2xl font-serif font-bold text-primary tracking-wider z-50 relative">
           DISTRIBUIDORA
         </a>
 
-        {/* Mobile Toggle */}
+        {/* Animated Hamburger Button */}
         <button
-          className="text-white"
+          className="relative z-50 w-10 h-10 focus:outline-none text-white hover:text-primary transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          <div className="block w-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <span
+              className={cn(
+                "block absolute h-0.5 w-8 bg-current transform transition duration-500 ease-in-out",
+                isMobileMenuOpen ? "rotate-45 delay-200" : "-translate-y-2"
+              )}
+            ></span>
+            <span
+              className={cn(
+                "block absolute h-0.5 w-8 bg-current transform transition duration-500 ease-in-out",
+                isMobileMenuOpen ? "opacity-0" : ""
+              )}
+            ></span>
+            <span
+              className={cn(
+                "block absolute h-0.5 w-8 bg-current transform transition duration-500 ease-in-out",
+                isMobileMenuOpen ? "-rotate-45 delay-200" : "translate-y-2"
+              )}
+            ></span>
+          </div>
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-black/95 backdrop-blur-xl p-6 flex flex-col space-y-4 border-t border-white/10">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={(e: any) => scrollToSection(e, link.href)}
-              className="text-white hover:text-primary text-lg font-medium cursor-pointer"
+      {/* Full Screen Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            variants={menuVars}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            className="fixed inset-0 bg-black/95 z-40 origin-top flex flex-col justify-center items-center"
+          >
+            <motion.div
+              variants={containerVars}
+              initial="initial"
+              animate="open"
+              exit="initial"
+              className="flex flex-col items-center gap-6"
             >
-              {link.name}
-            </Link>
-          ))}
-          <Button className="w-full bg-primary text-black">Hacer Pedido</Button>
-        </div>
-      )}
+              {navLinks.map((link) => (
+                <div key={link.name} className="overflow-hidden">
+                  <motion.div variants={mobileLinkVars}>
+                    <Link
+                      href={link.href}
+                      onClick={(e: any) => scrollToSection(e, link.href)}
+                      className="text-4xl md:text-5xl font-serif font-bold text-white hover:text-primary transition-colors cursor-pointer"
+                    >
+                      {link.name}
+                    </Link>
+                  </motion.div>
+                </div>
+              ))}
+              
+              <div className="overflow-hidden mt-8">
+                <motion.div variants={mobileLinkVars}>
+                   <Button 
+                    size="lg"
+                    className="bg-primary text-black hover:bg-white hover:text-primary text-xl px-8 py-6 rounded-full"
+                    onClick={() => {
+                        const element = document.querySelector("#order");
+                        if(element) {
+                             element.scrollIntoView({ behavior: "smooth" });
+                             setIsMobileMenuOpen(false);
+                        } else {
+                            window.location.href = "/#order";
+                        }
+                    }}
+                   >
+                     Hacer Pedido
+                   </Button>
+                </motion.div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
