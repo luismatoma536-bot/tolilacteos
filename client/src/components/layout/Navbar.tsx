@@ -45,32 +45,9 @@ export function Navbar() {
           DISTRIBUIDORA
         </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => scrollToSection(e, link.href)}
-              className="text-white hover:text-primary transition-colors text-sm font-medium uppercase tracking-wide"
-            >
-              {link.name}
-            </a>
-          ))}
-          <Button 
-            onClick={(e) => {
-                const element = document.querySelector("#order");
-                element?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="bg-primary text-black hover:bg-white hover:text-primary transition-colors"
-          >
-            Hacer Pedido
-          </Button>
-        </div>
-
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white"
+          className="text-white"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -79,7 +56,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-xl p-6 flex flex-col space-y-4 border-t border-white/10">
+        <div className="absolute top-full left-0 right-0 bg-black/95 backdrop-blur-xl p-6 flex flex-col space-y-4 border-t border-white/10">
           {navLinks.map((link) => (
             <a
               key={link.name}
